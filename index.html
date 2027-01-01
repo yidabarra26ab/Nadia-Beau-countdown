@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nadia &amp; Beau Wedding Countdown</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonts: Alex Brush (script), Cinzel (Save the Date display), Cormorant Garamond (serif), Inter (UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'lemon-chiffon': '#FFF6CD',
+                        'lemon-soft': '#FFFBE6',
+                        'lemon-sunglow': '#FFD53E',
+                        'lemon-gold': '#E8D16B',
+                        'cadillac-pink': '#F082BB',
+                        'peach-soft': '#FCAE80',
+                        'orchid-pale': '#E2B2FC',
+                        'orchid-dusty': '#C99EC4',
+                        'olive-taupe': '#6C695B',
+                        'olive-stem': '#7A8669',
+                        'ivory-card': '#FFFDF9',
+                    },
+                    fontFamily: {
+                        script: ['"Alex Brush"', 'cursive'],
+                        display: ['"Cinzel"', 'serif'],
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Soft Lemon Chiffon (#FFF6CD) vertical cabana stripes matching Save the Date */
+        body {
+            background-color: #FFFDF7;
+            background-image: repeating-linear-gradient(
+                to right,
+                #FFF6CD 0px,
+                #FFF6CD 24px,
+                #FFFDF7 24px,
+                #FFFDF7 48px
+            );
+            color: #6C695B;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Large arched ivory pill card with double olive-green border (#7A8669) */
+        .arch-card {
+            background-color: rgba(255, 253, 249, 0.97);
+            border: 2px solid #7A8669;
+            border-radius: 999px 999px 3rem 3rem;
+            box-shadow:
+                0 24px 60px -18px rgba(122, 134, 105, 0.22),
+                0 6px 18px rgba(122, 134, 105, 0.08);
+            position: relative;
+        }
+
+        .arch-card::before {
+            content: '';
+            position: absolute;
+            inset: 8px;
+            border: 1px solid #7A8669;
+            border-radius: 999px 999px 2.55rem 2.55rem;
+            pointer-events: none;
+            opacity: 0.72;
+        }
+
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-3px) rotate(1.2deg); }
+        }
+        .float-botanical {
+            animation: gentleFloat 8s ease-in-out infinite;
+        }
+
+        .timer-digit {
+            font-variant-numeric: tabular-nums;
+            line-height: 1.05;
+        }
+
+        .toast {
+            transition: opacity 0.28s ease, transform 0.28s ease;
+        }
+        .toast-hidden {
+            opacity: 0;
+            transform: translate(-50%, 12px);
+            pointer-events: none;
+        }
+        .toast-visible {
+            opacity: 1;
+            transform: translate(-50%, 0);
+            pointer-events: auto;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased flex items-center justify-center px-4 py-10 sm:py-14 relative">
+
+    <!-- Discreet Settings Gear Button -->
+    <button
+        id="open-settings-btn"
+        type="button"
+        aria-label="Edit wedding details"
+        class="fixed top-4 right-4 z-40 p-3 rounded-full bg-ivory-card/95 border border-olive-stem/45 text-olive-stem shadow-sm hover:bg-lemon-soft hover:border-olive-stem transition-all cursor-pointer"
+        title="Edit wedding date, time, or venue"
+    >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+        </svg>
+    </button>
+
+    <!-- Centered Large Arched Card Wrapper -->
+    <div class="relative w-full max-w-3xl mx-auto my-6">
+
+        <!-- Top-Left Lush Citrus & Pastel Floral Cluster -->
+        <div class="pointer-events-none absolute -top-12 -left-8 sm:-top-16 sm:-left-14 w-48 h-52 sm:w-64 sm:h-72 z-20 float-botanical">
+            <svg viewBox="0 0 260 280" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full drop-shadow-sm">
+                <path d="M24 248 C 32 162, 68 96, 184 36" stroke="#7A8669" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M62 154 C 36 120, 24 84, 46 46" stroke="#8FA171" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M122 68 C 150 38, 196 22, 232 34" stroke="#8FA171" stroke-width="1.6" stroke-linecap="round"/>
+                <!-- Olive Leaves -->
+                <path d="M28 206 C 8 192, 12 170, 32 162 C 48 176, 46 196, 28 206Z" fill="#8FA171" opacity="0.88"/>
+                <path d="M48 136 C 26 128, 24 106, 42 94 C 58 106, 60 124, 48 136Z" fill="#7A8669" opacity="0.82"/>
+                <path d="M148 42 C 154 20, 176 14, 192 28 C 180 48, 162 52, 148 42Z" fill="#7A8669" opacity="0.84"/>
+                <path d="M192 44 C 206 26, 228 30, 236 46 C 220 58, 202 56, 192 44Z" fill="#8FA171" opacity="0.8"/>
+                <!-- Sliced Lemon Wheel -->
+                <g transform="translate(136, 92) rotate(-16)">
+                    <circle cx="0" cy="0" r="24" fill="#FFD53E"/>
+                    <circle cx="0" cy="0" r="20" fill="#FFFDF8"/>
+                    <circle cx="0" cy="0" r="17.2" fill="#FFF18A"/>
+                    <path d="M0 0 L0 -17.2 M0 0 L14.9 -8.6 M0 0 L14.9 8.6 M0 0 L0 17.2 M0 0 L-14.9 8.6 M0 0 L-14.9 -8.6" stroke="#FFFDF8" stroke-width="2.1"/>
+                </g>
+                <!-- Secondary Lemon Wheel -->
+                <g transform="translate(68, 166) rotate(22)">
+                    <circle cx="0" cy="0" r="15" fill="#FFD53E"/>
+                    <circle cx="0" cy="0" r="12.2" fill="#FFFDF8"/>
+                    <circle cx="0" cy="0" r="10.2" fill="#FFF18A"/>
+                    <path d="M0 0 L0 -10.2 M0 0 L8.8 -5.1 M0 0 L8.8 5.1 M0 0 L0 10.2 M0 0 L-8.8 5.1 M0 0 L-8.8 -5.1" stroke="#FFFDF8" stroke-width="1.5"/>
+                </g>
+                <!-- Whole Lemons -->
+                <g transform="translate(48, 82) rotate(-32)">
+                    <ellipse cx="0" cy="0" rx="20" ry="14" fill="#FFD53E"/>
+                    <circle cx="-20" cy="0" r="3" fill="#FFD53E"/>
+                    <circle cx="20" cy="0" r="2.6" fill="#E8D16B"/>
+                    <ellipse cx="-5" cy="-4.5" rx="7" ry="3" fill="#FFF6CD" opacity="0.65"/>
+                </g>
+                <g transform="translate(196, 66) rotate(18)">
+                    <ellipse cx="0" cy="0" rx="15" ry="10.5" fill="#FFD53E"/>
+                    <circle cx="-15" cy="0" r="2.3" fill="#FFD53E"/>
+                    <circle cx="15" cy="0" r="2" fill="#E8D16B"/>
+                </g>
+                <!-- Pastel Blossoms -->
+                <g transform="translate(94, 52)">
+                    <circle cx="-12" cy="-5" r="13" fill="#F5BFE9" opacity="0.92"/>
+                    <circle cx="12" cy="-5" r="13" fill="#E2B2FC" opacity="0.9"/>
+                    <circle cx="0" cy="10" r="12.5" fill="#F082BB" opacity="0.72"/>
+                    <circle cx="0" cy="0" r="4.5" fill="#FFD53E"/>
+                </g>
+                <g transform="translate(104, 136)">
+                    <circle cx="-10" cy="-4" r="11" fill="#FCAE80" opacity="0.92"/>
+                    <circle cx="10" cy="-4" r="11" fill="#F5BFE9" opacity="0.88"/>
+                    <circle cx="0" cy="8" r="10.5" fill="#FCAE80" opacity="0.95"/>
+                    <circle cx="0" cy="0" r="3.8" fill="#E8D16B"/>
+                </g>
+            </svg>
+        </div>
+
+        <!-- Top-Right Citrus & Floral Cluster -->
+        <div class="pointer-events-none absolute -top-9 -right-6 sm:-top-12 sm:-right-10 w-36 h-36 sm:w-48 sm:h-48 z-20 float-botanical">
+            <svg viewBox="0 0 190 190" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full drop-shadow-sm">
+                <path d="M18 38 C 78 40, 128 74, 158 142" stroke="#7A8669" stroke-width="2" stroke-linecap="round"/>
+                <path d="M56 44 C 66 24, 88 22, 102 38 C 86 54, 66 54, 56 44Z" fill="#8FA171" opacity="0.84"/>
+                <path d="M126 98 C 148 90, 162 108, 152 126 C 134 122, 122 110, 126 98Z" fill="#7A8669" opacity="0.8"/>
+                <g transform="translate(110, 68) rotate(24)">
+                    <circle cx="0" cy="0" r="18" fill="#FFD53E"/>
+                    <circle cx="0" cy="0" r="14.8" fill="#FFFDF8"/>
+                    <circle cx="0" cy="0" r="12.6" fill="#FFF18A"/>
+                    <path d="M0 0 L0 -12.6 M0 0 L10.9 -6.3 M0 0 L10.9 6.3 M0 0 L0 12.6 M0 0 L-10.9 6.3 M0 0 L-10.9 -6.3" stroke="#FFFDF8" stroke-width="1.8"/>
+                </g>
+                <g transform="translate(76, 52)">
+                    <circle cx="-8.5" cy="-3.5" r="9.5" fill="#E2B2FC" opacity="0.9"/>
+                    <circle cx="8.5" cy="-3.5" r="9.5" fill="#F082BB" opacity="0.72"/>
+                    <circle cx="0" cy="7" r="9" fill="#FCAE80" opacity="0.9"/>
+                    <circle cx="0" cy="0" r="3.2" fill="#FFD53E"/>
+                </g>
+            </svg>
+        </div>
+
+        <!-- Bottom-Left Citrus & Floral Cluster -->
+        <div class="pointer-events-none absolute -bottom-10 -left-6 sm:-bottom-14 sm:-left-12 w-40 h-40 sm:w-52 sm:h-52 z-20 float-botanical">
+            <svg viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full drop-shadow-sm">
+                <path d="M36 48 C 48 118, 90 162, 172 182" stroke="#7A8669" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M44 86 C 24 98, 22 120, 40 132 C 54 118, 54 100, 44 86Z" fill="#8FA171" opacity="0.86"/>
+                <g transform="translate(80, 148) rotate(28)">
+                    <ellipse cx="0" cy="0" rx="18" ry="12.5" fill="#FFD53E"/>
+                    <circle cx="-18" cy="0" r="2.6" fill="#FFD53E"/>
+                    <circle cx="18" cy="0" r="2.4" fill="#E8D16B"/>
+                </g>
+                <g transform="translate(136, 146) rotate(-14)">
+                    <circle cx="0" cy="0" r="16" fill="#FFD53E"/>
+                    <circle cx="0" cy="0" r="13.2" fill="#FFFDF8"/>
+                    <circle cx="0" cy="0" r="11.2" fill="#FFF18A"/>
+                    <path d="M0 0 L0 -11.2 M0 0 L9.7 -5.6 M0 0 L9.7 5.6 M0 0 L0 11.2 M0 0 L-9.7 5.6 M0 0 L-9.7 -5.6" stroke="#FFFDF8" stroke-width="1.6"/>
+                </g>
+                <g transform="translate(62, 112)">
+                    <circle cx="-9.5" cy="-4" r="10.5" fill="#F082BB" opacity="0.74"/>
+                    <circle cx="9.5" cy="-4" r="10.5" fill="#E2B2FC" opacity="0.9"/>
+                    <circle cx="0" cy="8" r="10" fill="#F5BFE9" opacity="0.88"/>
+                    <circle cx="0" cy="0" r="3.5" fill="#FFD53E"/>
+                </g>
+            </svg>
+        </div>
+
+        <!-- Bottom-Right Lush Citrus & Floral Cluster -->
+        <div class="pointer-events-none absolute -bottom-12 -right-8 sm:-bottom-16 sm:-right-14 w-48 h-48 sm:w-60 sm:h-60 z-20 float-botanical">
+            <svg viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full drop-shadow-sm">
+                <path d="M26 192 C 58 130, 108 82, 194 42" stroke="#7A8669" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M76 134 C 50 120, 36 90, 52 60" stroke="#8FA171" stroke-width="1.7" stroke-linecap="round"/>
+                <path d="M44 160 C 24 148, 22 128, 42 118 C 58 132, 58 148, 44 160Z" fill="#8FA171" opacity="0.86"/>
+                <g transform="translate(142, 98) rotate(-18)">
+                    <circle cx="0" cy="0" r="22" fill="#FFD53E"/>
+                    <circle cx="0" cy="0" r="18.5" fill="#FFFDF8"/>
+                    <circle cx="0" cy="0" r="16" fill="#FFF18A"/>
+                    <path d="M0 0 L0 -16 M0 0 L13.8 -8 M0 0 L13.8 8 M0 0 L0 16 M0 0 L-13.8 8 M0 0 L-13.8 -8" stroke="#FFFDF8" stroke-width="2"/>
+                </g>
+                <g transform="translate(62, 90) rotate(-28)">
+                    <ellipse cx="0" cy="0" rx="17" ry="12" fill="#FFD53E"/>
+                    <circle cx="-17" cy="0" r="2.5" fill="#FFD53E"/>
+                    <circle cx="17" cy="0" r="2.2" fill="#E8D16B"/>
+                </g>
+                <g transform="translate(96, 68)">
+                    <circle cx="-11" cy="-4.5" r="12" fill="#FCAE80" opacity="0.9"/>
+                    <circle cx="11" cy="-4.5" r="12" fill="#F5BFE9" opacity="0.9"/>
+                    <circle cx="0" cy="9.5" r="11.5" fill="#E2B2FC" opacity="0.88"/>
+                    <circle cx="0" cy="0" r="4" fill="#FFD53E"/>
+                </g>
+                <g transform="translate(118, 144)">
+                    <circle cx="-8" cy="-3.5" r="9" fill="#F082BB" opacity="0.78"/>
+                    <circle cx="8" cy="-3.5" r="9" fill="#FFD53E" opacity="0.72"/>
+                    <circle cx="0" cy="6.5" r="8.5" fill="#FCAE80" opacity="0.88"/>
+                    <circle cx="0" cy="0" r="3" fill="#FFF6CD"/>
+                </g>
+            </svg>
+        </div>
+
+        <!-- Arched Ivory Card -->
+        <main class="arch-card relative z-10 w-full px-6 sm:px-14 pt-20 pb-14 sm:pt-24 sm:pb-16 flex flex-col items-center text-center">
+
+            <!-- Script Lead-in -->
+            <p class="font-script text-4xl sm:text-5xl text-olive-taupe mb-2 tracking-wide">
+                Counting Down to
+            </p>
+
+            <!-- Couple Names + Wedding -->
+            <div class="relative flex flex-col items-center justify-center my-2 sm:my-3 select-none">
+                <h1 class="font-display uppercase text-5xl sm:text-6xl tracking-[0.26em] text-orchid-dusty font-medium pl-[0.26em] leading-none">
+                    Nadia
+                </h1>
+                <span class="font-script text-7xl sm:text-8xl text-lemon-gold -my-6 sm:-my-7 z-10 drop-shadow-[0_1px_1px_rgba(255,253,249,0.95)]" aria-hidden="true">
+                    &amp;
+                </span>
+                <span class="font-display uppercase text-5xl sm:text-6xl tracking-[0.26em] text-orchid-dusty font-medium pl-[0.26em] leading-none">
+                    Beau
+                </span>
+                <span class="font-script text-4xl sm:text-5xl text-olive-taupe mt-2 tracking-wide">
+                    Wedding
+                </span>
+            </div>
+
+            <!-- Divider -->
+            <div class="w-44 sm:w-56 h-[1px] bg-olive-stem/45 my-5"></div>
+
+            <!-- Date & Location Line -->
+            <p id="date-location-line" class="font-serif text-xl sm:text-2xl tracking-wide text-olive-taupe font-medium mb-7">
+                April 15, 2027 · Fulshear, TX · 6:00 PM CDT
+            </p>
+
+            <!-- 4 Equal Side-by-Side Live Countdown Tiles -->
+            <div id="timer-grid" class="grid grid-cols-4 gap-2.5 sm:gap-4 w-full max-w-2xl mb-7">
+                <div class="rounded-2xl bg-ivory-card border-2 border-cadillac-pink/75 py-4 sm:py-5 px-2 shadow-sm">
+                    <div id="days" class="timer-digit font-serif text-3xl sm:text-5xl font-semibold text-olive-taupe">0</div>
+                    <div class="text-[11px] sm:text-xs uppercase tracking-[0.18em] text-olive-taupe/75 mt-1.5 font-medium">Days</div>
+                </div>
+                <div class="rounded-2xl bg-ivory-card border-2 border-peach-soft/80 py-4 sm:py-5 px-2 shadow-sm">
+                    <div id="hours" class="timer-digit font-serif text-3xl sm:text-5xl font-semibold text-olive-taupe">00</div>
+                    <div class="text-[11px] sm:text-xs uppercase tracking-[0.18em] text-olive-taupe/75 mt-1.5 font-medium">Hours</div>
+                </div>
+                <div class="rounded-2xl bg-ivory-card border-2 border-lemon-sunglow/85 py-4 sm:py-5 px-2 shadow-sm">
+                    <div id="minutes" class="timer-digit font-serif text-3xl sm:text-5xl font-semibold text-olive-taupe">00</div>
+                    <div class="text-[11px] sm:text-xs uppercase tracking-[0.18em] text-olive-taupe/75 mt-1.5 font-medium">Mins</div>
+                </div>
+                <div class="rounded-2xl bg-ivory-card border-2 border-orchid-pale/85 py-4 sm:py-5 px-2 shadow-sm">
+                    <div id="seconds" class="timer-digit font-serif text-3xl sm:text-5xl font-semibold text-olive-taupe">00</div>
+                    <div class="text-[11px] sm:text-xs uppercase tracking-[0.18em] text-olive-taupe/75 mt-1.5 font-medium">Secs</div>
+                </div>
+            </div>
+
+            <!-- Celebration Banner (Shown on Wedding Day) -->
+            <div id="celebration-banner" class="hidden w-full max-w-2xl rounded-2xl bg-lemon-soft border-2 border-lemon-gold py-6 px-4 mb-7">
+                <p class="font-script text-4xl sm:text-5xl text-olive-taupe">Today is the Day!</p>
+                <p class="font-serif text-lg sm:text-xl text-olive-taupe/85 mt-1">Cheers to Nadia &amp; Beau</p>
+            </div>
+
+            <!-- Compact Road to I Do Milestone Progress Bar (No Percentages) -->
+            <section aria-label="Road to I Do" class="w-full max-w-2xl rounded-2xl bg-lemon-soft/75 border border-olive-stem/30 px-4 sm:px-6 py-4 mb-7">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="font-serif text-base sm:text-lg font-semibold text-olive-taupe tracking-wide">Road to I Do</span>
+                </div>
+                <div class="relative w-full h-2.5 rounded-full bg-white border border-olive-stem/25 overflow-hidden mb-3.5">
+                    <div id="progress-bar-fill" class="h-full rounded-full bg-gradient-to-r from-orchid-pale via-peach-soft to-lemon-sunglow transition-all duration-700" style="width: 0%;"></div>
+                </div>
+                <div id="milestones-list" class="grid grid-cols-5 gap-1 text-center"></div>
+            </section>
+
+            <!-- WhatsApp Share & Copy Link Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 w-full max-w-md">
+                <button
+                    id="whatsapp-share-btn"
+                    type="button"
+                    class="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-olive-stem hover:bg-olive-taupe text-ivory-card font-medium text-sm sm:text-base px-6 py-3 shadow-sm transition-colors cursor-pointer"
+                >
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.141 5.266-1.375c1.453.797 3.094 1.219 4.766 1.219 5.516 0 9.969-4.453 9.969-9.969s-4.453-10.016-9.969-10.016zm5.828 14.172c-.25.703-1.438 1.344-1.984 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.734-.641-3.047-1.313-5.031-4.391-5.188-4.594-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375.203 0 .406 0 .594.016.188.016.438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.281.5-.141.172-.297.391-.422.516-.141.141-.281.297-.125.578.156.281.703 1.156 1.5 1.875 1.031.922 1.906 1.203 2.188 1.344.281.141.438.125.609-.063.172-.188.719-.844.906-1.125.188-.281.391-.234.641-.141.25.094 1.609.75 1.891.891.281.141.469.203.531.328.078.125.078.719-.172 1.406z"/>
+                    </svg>
+                    Share on WhatsApp
+                </button>
+                <button
+                    id="copy-link-btn"
+                    type="button"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-ivory-card hover:bg-lemon-soft text-olive-taupe border border-olive-stem/50 font-medium text-sm sm:text-base px-6 py-3 transition-colors cursor-pointer"
+                >
+                    Copy Link
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/35 backdrop-blur-[2px] px-4">
+        <div class="w-full max-w-sm rounded-3xl bg-ivory-card border border-olive-stem/40 p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="font-serif text-xl font-semibold text-olive-taupe">Wedding Details</h2>
+                <button id="close-settings-btn" type="button" class="text-olive-taupe/70 hover:text-olive-taupe p-1 cursor-pointer" aria-label="Close settings">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <form id="settings-form" class="space-y-4">
+                <div>
+                    <label for="input-date" class="block text-xs uppercase tracking-wider text-olive-stem font-semibold mb-1.5">Wedding Date</label>
+                    <input
+                        id="input-date"
+                        type="date"
+                        class="w-full rounded-xl border border-olive-stem/35 bg-white px-3.5 py-2.5 text-sm text-olive-taupe focus:outline-none focus:ring-2 focus:ring-orchid-dusty/50"
+                        required
+                    />
+                </div>
+                <div>
+                    <label for="input-time" class="block text-xs uppercase tracking-wider text-olive-stem font-semibold mb-1.5">Ceremony Time (CDT)</label>
+                    <input
+                        id="input-time"
+                        type="time"
+                        class="w-full rounded-xl border border-olive-stem/35 bg-white px-3.5 py-2.5 text-sm text-olive-taupe focus:outline-none focus:ring-2 focus:ring-orchid-dusty/50"
+                        required
+                    />
+                </div>
+                <div>
+                    <label for="input-venue" class="block text-xs uppercase tracking-wider text-olive-stem font-semibold mb-1.5">Location / Venue</label>
+                    <input
+                        id="input-venue"
+                        type="text"
+                        placeholder="Fulshear, TX"
+                        class="w-full rounded-xl border border-olive-stem/35 bg-white px-3.5 py-2.5 text-sm text-olive-taupe focus:outline-none focus:ring-2 focus:ring-orchid-dusty/50"
+                        required
+                    />
+                </div>
+                <div class="flex items-center justify-end gap-2 pt-2">
+                    <button id="reset-settings-btn" type="button" class="rounded-full px-4 py-2 text-xs text-olive-taupe/80 hover:bg-lemon-soft transition-colors cursor-pointer">
+                        Reset Default
+                    </button>
+                    <button type="submit" class="rounded-full bg-olive-stem hover:bg-olive-taupe text-ivory-card text-xs font-medium px-5 py-2.5 shadow-sm transition-colors cursor-pointer">
+                        Save Changes
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast toast-hidden fixed bottom-6 left-1/2 z-50 bg-olive-taupe text-ivory-card text-xs sm:text-sm font-medium px-5 py-2.5 rounded-full shadow-lg whitespace-nowrap">
+        Link copied!
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            const STORAGE_KEY = 'nadia_beau_wedding_countdown_v3';
+            const DEFAULT_SETTINGS = {
+                date: '2027-04-15',
+                time: '18:00', // 6:00 PM CDT
+                venue: 'Fulshear, TX'
+            };
+            const MILESTONE_SPAN_DAYS = 100;
+
+            let settings = loadSettings();
+            let toastTimer = null;
+
+            function loadSettings() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (!raw) return { ...DEFAULT_SETTINGS };
+                    const parsed = JSON.parse(raw);
+                    return {
+                        date: parsed.date || DEFAULT_SETTINGS.date,
+                        time: parsed.time || DEFAULT_SETTINGS.time,
+                        venue: (parsed.venue || DEFAULT_SETTINGS.venue).trim() || DEFAULT_SETTINGS.venue
+                    };
+                } catch (e) {
+                    return { ...DEFAULT_SETTINGS };
+                }
+            }
+
+            function saveSettings(next) {
+                settings = { ...next };
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+                } catch (e) {
+                    // Ignore storage restrictions
+                }
+                applySettingsToUI();
+                updateCountdown();
+                renderMilestones();
+            }
+
+            function getTargetDate() {
+                const [hh, mm] = (settings.time || '18:00').split(':');
+                const safeH = String(hh || '18').padStart(2, '0');
+                const safeM = String(mm || '00').padStart(2, '0');
+                return new Date(`${settings.date}T${safeH}:${safeM}:00-05:00`);
+            }
+
+            function formatDisplayDate(isoDate) {
+                const [y, m, d] = isoDate.split('-').map(Number);
+                const dt = new Date(Date.UTC(y, (m || 4) - 1, d || 15));
+                return dt.toLocaleDateString('en-US', {
+                    month: 'long',
+                    day: 'numeric',
+                    year: 'numeric',
+                    timeZone: 'UTC'
+                });
+            }
+
+            function formatDisplayTime(hhmm) {
+                const [hStr, mStr] = (hhmm || '18:00').split(':');
+                const h = Number(hStr);
+                const m = Number(mStr);
+                const period = h >= 12 ? 'PM' : 'AM';
+                const h12 = h % 12 === 0 ? 12 : h % 12;
+                return `${h12}:${String(m).padStart(2, '0')} ${period} CDT`;
+            }
+
+            function applySettingsToUI() {
+                const line = document.getElementById('date-location-line');
+                if (line) {
+                    line.textContent = `${formatDisplayDate(settings.date)} · ${settings.venue} · ${formatDisplayTime(settings.time)}`;
+                }
+                document.getElementById('input-date').value = settings.date;
+                document.getElementById('input-time').value = settings.time;
+                document.getElementById('input-venue').value = settings.venue;
+            }
+
+            function showToast(message) {
+                const toast = document.getElementById('toast');
+                toast.textContent = message;
+                toast.classList.remove('toast-hidden');
+                toast.classList.add('toast-visible');
+                if (toastTimer) clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toast.classList.remove('toast-visible');
+                    toast.classList.add('toast-hidden');
+                }, 2500);
+            }
+
+            function updateCountdown() {
+                const now = new Date();
+                const target = getTargetDate();
+                const diffMs = target.getTime() - now.getTime();
+
+                const timerGrid = document.getElementById('timer-grid');
+                const banner = document.getElementById('celebration-banner');
+
+                if (diffMs <= 0) {
+                    timerGrid.classList.add('hidden');
+                    banner.classList.remove('hidden');
+                    document.getElementById('progress-bar-fill').style.width = '100%';
+                    return;
+                }
+
+                timerGrid.classList.remove('hidden');
+                banner.classList.add('hidden');
+
+                const totalSeconds = Math.floor(diffMs / 1000);
+                const days = Math.floor(totalSeconds / 86400);
+                const hours = Math.floor((totalSeconds % 86400) / 3600);
+                const minutes = Math.floor((totalSeconds % 3600) / 60);
+                const seconds = totalSeconds % 60;
+
+                document.getElementById('days').textContent = String(days);
+                document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+
+                const spanMs = MILESTONE_SPAN_DAYS * 86400 * 1000;
+                const elapsedMs = spanMs - diffMs;
+                const pct = Math.max(0, Math.min(100, (elapsedMs / spanMs) * 100));
+                document.getElementById('progress-bar-fill').style.width = `${pct.toFixed(1)}%`;
+            }
+
+            function renderMilestones() {
+                const container = document.getElementById('milestones-list');
+                const target = getTargetDate();
+                const now = new Date();
+
+                const milestones = [
+                    { label: '100 Days', daysOut: 100 },
+                    { label: '60 Days', daysOut: 60 },
+                    { label: '30 Days', daysOut: 30 },
+                    { label: '1 Week', daysOut: 7 },
+                    { label: 'Wedding', daysOut: 0 }
+                ];
+
+                container.innerHTML = milestones.map(m => {
+                    const mDate = new Date(target.getTime() - m.daysOut * 86400 * 1000);
+                    const isPassed = now.getTime() >= mDate.getTime();
+                    const dotClass = isPassed
+                        ? 'bg-olive-stem border-olive-stem text-ivory-card'
+                        : 'bg-white border-orchid-dusty/70 text-orchid-dusty';
+
+                    return `
+                        <div class="flex flex-col items-center">
+                            <span class="w-5 h-5 rounded-full border-2 flex items-center justify-center text-[10px] font-bold mb-1 ${dotClass}">
+                                ${isPassed ? '✓' : '•'}
+                            </span>
+                            <span class="font-serif font-semibold text-xs sm:text-sm text-olive-taupe leading-tight">${m.label}</span>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            document.getElementById('whatsapp-share-btn').addEventListener('click', () => {
+                const target = getTargetDate();
+                const diffDays = Math.max(0, Math.floor((target.getTime() - Date.now()) / 86400000));
+                const pageUrl = window.location.href;
+                const text = diffDays > 0
+                    ? `🍋✨ ${diffDays} days until Nadia & Beau's Wedding on ${formatDisplayDate(settings.date)}! ${pageUrl}`
+                    : `🥂🍋 Today is Nadia & Beau's Wedding! ${pageUrl}`;
+                window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+            });
+
+            document.getElementById('copy-link-btn').addEventListener('click', () => {
+                const textarea = document.createElement('textarea');
+                textarea.value = window.location.href;
+                textarea.setAttribute('readonly', '');
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('Link copied for WhatsApp!');
+                } catch (e) {
+                    showToast('Copy the URL from your address bar');
+                }
+                document.body.removeChild(textarea);
+            });
+
+            const modal = document.getElementById('settings-modal');
+            const openModal = () => { modal.classList.remove('hidden'); modal.classList.add('flex'); };
+            const closeModal = () => { modal.classList.add('hidden'); modal.classList.remove('flex'); };
+
+            document.getElementById('open-settings-btn').addEventListener('click', openModal);
+            document.getElementById('close-settings-btn').addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+            document.getElementById('settings-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                saveSettings({
+                    date: document.getElementById('input-date').value || DEFAULT_SETTINGS.date,
+                    time: document.getElementById('input-time').value || DEFAULT_SETTINGS.time,
+                    venue: document.getElementById('input-venue').value.trim() || DEFAULT_SETTINGS.venue
+                });
+                closeModal();
+                showToast('Wedding details saved!');
+            });
+
+            document.getElementById('reset-settings-btn').addEventListener('click', () => {
+                saveSettings({ ...DEFAULT_SETTINGS });
+                closeModal();
+                showToast('Reset to default');
+            });
+
+            window.addEventListener('load', () => {
+                applySettingsToUI();
+                updateCountdown();
+                renderMilestones();
+                setInterval(updateCountdown, 1000);
+            });
+        })();
+    </script>
+</body>
+</html>
