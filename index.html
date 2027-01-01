@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nadia &amp; Beau — April 15, 2027</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Alex Brush (script), Cinzel / Cormorant Garamond (Save the Date serif), Inter (clean UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'lemon-chiffon': '#FFF6CD',
+                        'lemon-soft': '#FFFBE6',
+                        'lemon-sunglow': '#FFD53E',
+                        'lemon-gold': '#E8D16B',
+                        'cadillac-pink': '#F082BB',
+                        'peach-soft': '#FCAE80',
+                        'orchid-pale': '#E2B2FC',
+                        'orchid-dusty': '#C99EC4',
+                        'olive-taupe': '#6C695B',
+                        'olive-stem': '#7A8669',
+                        'ivory-card': '#FFFDF9',
+                    },
+                    fontFamily: {
+                        script: ['"Alex Brush"', 'cursive'],
+                        display: ['"Cinzel"', 'serif'],
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Soft Lemon Chiffon (#FFF6CD) vertical cabana stripes matching Save the Date */
+        body {
+            background-color: #FFFDF7;
+            background-image: repeating-linear-gradient(
+                to right,
+                #FFF6CD 0px,
+                #FFF6CD 22px,
+                #FFFDF7 22px,
+                #FFFDF7 44px
+            );
+            color: #6C695B;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Warm ivory arched pill card with delicate double olive-green border (#7A8669) */
+        .arch-card {
+            background-color: rgba(255, 253, 249, 0.96);
+            border: 1.5px solid #7A8669;
+            border-radius: 999px 999px 2.5rem 2.5rem;
+            box-shadow:
+                0 20px 50px -15px rgba(122, 134, 105, 0.18),
+                0 4px 12px rgba(122, 134, 105, 0.08);
+            position: relative;
+        }
+
+        /* Inner delicate olive border creating the double-line frame */
+        .arch-card::before {
+            content: '';
+            position: absolute;
+            inset: 6px;
+            border: 1px solid #7A8669;
+            border-radius: 999px 999px 2.15rem 2.15rem;
+            pointer-events: none;
+            opacity: 0.72;
+        }
+
+        /* Gentle botanical sway animations */
+        @keyframes gentleSwayTL {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(1.5deg); }
+        }
+        @keyframes gentleSwayBR {
+            0%, 100% { transform: rotate(180deg); }
+            50% { transform: rotate(181.5deg); }
+        }
+        .sway-tl {
+            transform-origin: top left;
+            animation: gentleSwayTL 7s ease-in-out infinite;
+        }
+        .sway-br {
+            transform-origin: bottom right;
+            animation: gentleSwayBR 8s ease-in-out infinite;
+        }
+
+        /* Smooth progress bar fill */
+        .progress-fill {
+            transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Toast notification transition */
+        .toast {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        .toast-hidden {
+            opacity: 0;
+            transform: translate(-50%, 12px);
+            pointer-events: none;
+        }
+        .toast-visible {
+            opacity: 1;
+            transform: translate(-50%, 0);
+            pointer-events: auto;
+        }
+
+        /* Keep countdown numbers steady without horizontal jitter */
+        .timer-digit {
+            font-variant-numeric: tabular-nums;
+            line-height: 1.05;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased flex flex-col items-center justify-center px-4 py-8 sm:py-12 relative">
+
+    <!-- Discreet Settings Gear Button (Top-Right) -->
+    <button
+        id="open-settings-btn"
+        type="button"
+        aria-label="Edit wedding details"
+        class="fixed top-4 right-4 z-40 p-2.5 rounded-full bg-ivory-card/90 border border-olive-stem/40 text-olive-stem shadow-sm hover:bg-lemon-soft hover:border-olive-stem transition-all cursor-pointer"
+        title="Adjust ceremony time or venue"
+    >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+        </svg>
+    </button>
+
+    <!-- Main Arched Save-the-Date Card Wrapper (Larger & Centered) -->
+    <div class="relative w-full max-w-3xl mx-auto my-8 sm:my-12">
+
+        <!-- Lush Top-Left Watercolor-Inspired Citrus & Pastel Floral Cluster -->
+        <div class="pointer-events-none absolute -top-10 -left-8 sm:-top-14 sm:-left-12 w-44 h-48 sm:w-60 sm:h-64 z-20 sway-tl">
+            <svg viewBox="0 0 240 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full drop-shadow-sm">
+                <!-- Curling olive vines -->
+                <path d="M22 232 C 26 154, 58 92, 168 38" stroke="#7A8669" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M58 148 C 34 118, 22 86, 40 50" stroke="#8FA171" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M110 68 C 134 40, 178 24, 214 34" stroke="#8FA171" stroke-width="1.4" stroke-linecap="round"/>
+                <path d="M36 196 C 14 176, 12 152, 26 134" stroke="#7A8669" stroke-width="1.2" stroke-linecap="round" opacity="0.8"/>
+                <!-- Olive leaves -->
+                <path d="M26 192 C 8 180, 10 160, 28 152 C 42 164, 40 182, 26 192Z" fill="#8FA171" opacity="0.86"/>
+                <path d="M44 134 C 24 128, 20 108, 36 96 C 52 106, 54 122, 44 134Z" fill="#7A8669" opacity="0.8"/>
+                <path d="M138 42 C 142 22, 162 16, 178 28 C 168 46, 152 50, 138 42Z" fill="#7A8669" opacity="0.82"/>
+                <path d="M178 44 C 190 28, 210 30, 218 44 C 204 56, 188 54, 178 44Z" fill="#8FA171" opacity="0.78"/>
+                <path d="M88 94 C 98 76, 120 74, 130 88 C 118 104, 100 104, 88 94Z" fill="#8FA171" opacity="0.75"/>
+                <!-- Large Lemon Slice -->
+                <g transform="translate(126, 86) rotate(-18)">
+                    <circle cx="0" cy="0" r="22" fill="#FFD53E"/>
+                    <circle cx="0" cy="0" r="18.5" fill="#FFFDF8"/>
+                    <circle cx="0" cy="0" r="16" fill="#FFF18A"/>
+                    <path d="M0 0 L0 -16 M0 0 L13.8 -8 M0 0 L13.8 8 M0 0 L0 16 M0 0 L-13.8 8 M0 0 L-13.8 -8" stroke="#FFFDF8" stroke-width="2"/>
+                </g>
+                <!-- Smaller Lemon Slice -->
+                <g transform="translate(64, 156) rotate(22)">
+                    <circle cx="0" cy="0" r="14" fill="#FFD53E"/>
+                    <circle cx="0" cy="0" r="11.5" fill="#FFFDF8"/>
+                    <circle cx="0" cy="0" r="9.8" fill="#FFF18A"/>
+                    <path d="M0 0 L0 -9.8 M0 0 L8.5 -5 M0 0 L8.5 5 M0 0 L0 9.8 M0 0 L-8.5 5 M0 0 L-8.5 -5" stroke="#FFFDF8" stroke-width="1.4"/>
+                </g>
+                <!-- Whole Lemon 1 -->
+                <g transform="translate(46, 80) rotate(-32)">
+                    <ellipse cx="0" cy="0" rx="18" ry="13" fill="#FFD53E"/>
+                    <circle cx="-18" cy="0" r="2.8" fill="#FFD53E"/>
+                    <circle cx="18" cy="0" r="2.4" fill="#E8D16B"/>
+                    <ellipse cx="-5" cy="-4" rx="6.5" ry="2.8" fill="#FFF6CD" opacity="0.65"/>
+                </g>
+                <!-- Whole Lemon 2 -->
+                <g transform="translate(178, 62) rotate(16)">
+                    <ellipse cx="0" cy="0" rx="14" ry="10" fill="#FFD53E"/>
+                    <circle cx="-14" cy="0" r="2.2" fill="#FFD53E"/>
+                    <circle cx="14" cy="0" r="2" fill="#E8D16B"/>
+                    <ellipse cx="-4" cy="-3" rx="5" ry="2.2" fill="#FFF6CD" opacity="0.6"/>
+                </g>
+                <!-- Pale Violet & Cadillac Pink Blossom -->
+                <g transform="translate(88, 52)">
+                    <circle cx="-11" cy="-5" r="12" fill="#F5BFE9" opacity="0.92"/>
+                    <circle cx="11" cy="-5" r="12" fill="#E2B2FC" opacity="0.9"/>
+                    <circle cx="0" cy="9" r="11.5" fill="#F082BB" opacity="0.68"/>
+                    <circle cx="0" cy="0" r="4.2" fill="#FFD53E"/>
+                </g>
+                <!-- Soft Peach Rosebud -->
+                <g transform="translate(96, 128)">
+                    <circle cx="-9" cy="-4" r="10.5" fill="#FCAE80" opacity="0.9"/>
+                    <circle cx="9" cy="-4" r="10.5" fill="#F5BFE9" opacity="0.86"/>
+                    <circle cx="0" cy="7" r="10" fill="#FCAE80" opacity="0.94"/>
+                    <circle cx="0" cy="0" r="3.5" fill="#E8D16B"/>
+                </g>
+                <!-- Cadillac Pink Accent Bud -->
+                <g transform="translate(148, 36)">
+                    <circle cx="-6" cy="-2" r="7.5" fill="#F082BB" opacity="0.78"/>
+                    <circle cx="6" cy="-2" r="7.5" fill="#E2B2FC" opacity="0.88"/>
+                    <circle cx="0" cy="5" r="7" fill="#F5BFE9" opacity="0.9"/>
+                    <circle cx="0" cy="0" r="2.6" fill="#FFD53E"/>
+                </g>
+                <!-- Small Sunglow Blossom -->
+                <g transform="translate(32, 134)">
+                    <circle cx="-5" cy="-2" r="6" fill="#FFD53E" opacity="0.85"/>
+                    <circle cx="5" cy="-2" r="6" fill="#FFF6CD" opacity="0.92"/>
+                    <circle cx="0" cy="4" r="6" fill="#FCAE80" opacity="0.8"/>
+                    <circle cx="0" cy="0" r="2" fill="#E8D16B"/>
+                </g>
+            </svg>
+        </div>
+
+        <!-- Complementary Top-Right Floral & Lemon Sprig -->
+        <div class="pointer-events-none absolute -top-6 -right-4 sm:-top-8 sm:-right-8 w-28 h-28 sm:w-40 sm:h-40 z-20 sway-br">
+            <svg viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full drop-shadow-sm">
+                <path d="M16 34 C 66 36, 108 62, 132 118" stroke="#7A8669" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M48 40 C 56 22, 74 20, 86 34 C 72 48, 56 48, 48 40Z" fill="#8FA171" opacity="0.82"/>
+                <path d="M108 82 C 126 76, 138 90, 130 106 C 114 102, 104 92, 108 82Z" fill="#7A8669" opacity="0.78"/>
+                <!-- Lemon Slice -->
+                <g transform="translate(94, 58) rotate(24)">
+                    <circle cx="0" cy="0" r="15" fill="#FFD53E"/>
+                    <circle cx="0" cy="0" r="12.5" fill="#FFFDF8"/>
+                    <circle cx="0" cy="0" r="10.6" fill="#FFF18A"/>
+                    <path d="M0 0 L0 -10.6 M0 0 L9 -5.3 M0 0 L9 5.3 M0 0 L0 10.6 M0 0 L-9 5.3 M0 0 L-9 -5.3" stroke="#FFFDF8" stroke-width="1.6"/>
+                </g>
+                <!-- Violet & Peach Blossom -->
+                <g transform="translate(68, 44)">
+                    <circle cx="-7" cy="-3" r="8.5" fill="#E2B2FC" opacity="0.9"/>
+                    <circle cx="7" cy="-3" r="8.5" fill="#F082BB" opacity="0.72"/>
+                    <circle cx="0" cy="6" r="8" fill="#FCAE80" opacity="0.88"/>
+                    <circle cx="0" cy="0" r="2.8" fill="#FFD53E"/>
+                </g>
+            </svg>
+        </div>
+
+        <!-- Bottom-Left Floral & Lemon Garland Sprig -->
+        <div class="pointer-events-none absolute -bottom-8 -left-5 sm:-bottom-10 sm:-left-10 w-36 h-36 sm:w-48 sm:h-48 z-20 sway-tl">
+            <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full drop-shadow-sm">
+                <path d="M36 44 C 46 104, 82 146, 152 164" stroke="#7A8669" stroke-width="2" stroke-linecap="round"/>
+                <path d="M40 76 C 22 86, 20 106, 36 116 C 48 104, 48 88, 40 76Z" fill="#8FA171" opacity="0.84"/>
+                <path d="M104 148 C 110 166, 128 172, 142 160 C 132 144, 116 140, 104 148Z" fill="#7A8669" opacity="0.8"/>
+                <!-- Whole Lemon -->
+                <g transform="translate(72, 134) rotate(28)">
+                    <ellipse cx="0" cy="0" rx="16" ry="11.5" fill="#FFD53E"/>
+                    <circle cx="-16" cy="0" r="2.4" fill="#FFD53E"/>
+                    <circle cx="16" cy="0" r="2.2" fill="#E8D16B"/>
+                    <ellipse cx="-4" cy="-3.5" rx="6" ry="2.5" fill="#FFF6CD" opacity="0.65"/>
+                </g>
+                <!-- Lemon Slice -->
+                <g transform="translate(122, 132) rotate(-14)">
+                    <circle cx="0" cy="0" r="14" fill="#FFD53E"/>
+                    <circle cx="0" cy="0" r="11.5" fill="#FFFDF8"/>
+                    <circle cx="0" cy="0" r="9.8" fill="#FFF18A"/>
+                    <path d="M0 0 L0 -9.8 M0 0 L8.5 -5 M0 0 L8.5 5 M0 0 L0 9.8 M0 0 L-8.5 5 M0 0 L-8.5 -5" stroke="#FFFDF8" stroke-width="1.4"/>
+                </g>
+                <!-- Pink & Violet Blossom -->
+                <g transform="translate(56, 102)">
+                    <circle cx="-8.5" cy="-3.5" r="9.5" fill="#F082BB" opacity="0.72"/>
+                    <circle cx="8.5" cy="-3.5" r="9.5" fill="#E2B2FC" opacity="0.9"/>
+                    <circle cx="0" cy="7" r="9" fill="#F5BFE9" opacity="0.88"/>
+                    <circle cx="0" cy="0" r="3.2" fill="#FFD53E"/>
+                </g>
+            </svg>
+        </div>
+
+        <!-- Lush Bottom-Right Watercolor-Inspired Citrus & Pastel Floral Garland -->
+        <div class="pointer-events-none absolute -bottom-10 -right-7 sm:-bottom-12 sm:-right-12 w-40 h-40 sm:w-56 sm:h-56 z-20 sway-br rotate-180">
+            <svg viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full drop-shadow-sm">
+                <path d="M22 172 C 50 116, 94 72, 174 38" stroke="#7A8669" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M68 120 C 44 108, 32 82, 46 56" stroke="#8FA171" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M38 144 C 20 134, 18 116, 36 106 C 50 120, 50 134, 38 144Z" fill="#8FA171" opacity="0.86"/>
+                <path d="M118 62 C 122 42, 142 34, 156 46 C 148 64, 132 70, 118 62Z" fill="#7A8669" opacity="0.8"/>
+                <!-- Large Lemon Slice -->
+                <g transform="translate(128, 88) rotate(-18)">
+                    <circle cx="0" cy="0" r="20" fill="#FFD53E"/>
+                    <circle cx="0" cy="0" r="16.8" fill="#FFFDF8"/>
+                    <circle cx="0" cy="0" r="14.5" fill="#FFF18A"/>
+                    <path d="M0 0 L0 -14.5 M0 0 L12.5 -7.2 M0 0 L12.5 7.2 M0 0 L0 14.5 M0 0 L-12.5 7.2 M0 0 L-12.5 -7.2" stroke="#FFFDF8" stroke-width="1.9"/>
+                </g>
+                <!-- Whole Lemon -->
+                <g transform="translate(54, 82) rotate(-28)">
+                    <ellipse cx="0" cy="0" rx="15" ry="11" fill="#FFD53E"/>
+                    <circle cx="-15" cy="0" r="2.2" fill="#FFD53E"/>
+                    <circle cx="15" cy="0" r="2" fill="#E8D16B"/>
+                    <ellipse cx="-4" cy="-3.2" rx="5.5" ry="2.4" fill="#FFF6CD" opacity="0.62"/>
+                </g>
+                <!-- Peach & Violet Blossom -->
+                <g transform="translate(86, 62)">
+                    <circle cx="-10" cy="-4" r="11" fill="#FCAE80" opacity="0.9"/>
+                    <circle cx="10" cy="-4" r="11" fill="#F5BFE9" opacity="0.9"/>
+                    <circle cx="0" cy="8.5" r="10.5" fill="#E2B2FC" opacity="0.88"/>
+                    <circle cx="0" cy="0" r="3.8" fill="#FFD53E"/>
+                </g>
+                <!-- Cadillac Pink Accent Bud -->
+                <g transform="translate(106, 128)">
+                    <circle cx="-7" cy="-3" r="8" fill="#F082BB" opacity="0.78"/>
+                    <circle cx="7" cy="-3" r="8" fill="#FFD53E" opacity="0.7"/>
+                    <circle cx="0" cy="5.5" r="7.5" fill="#FCAE80" opacity="0.88"/>
+                    <circle cx="0" cy="0" r="2.6" fill="#FFF6CD"/>
+                </g>
+            </svg>
+        </div>
+
+        <!-- The Arched Pill Card -->
+        <main class="arch-card relative z-10 w-full px-6 sm:px-12 py-14 sm:py-16 flex flex-col items-center text-center">
+
+            <!-- Script Lead-in -->
+            <p class="font-script text-3xl sm:text-4xl text-olive-taupe mb-2 tracking-wide">
+                Counting Down to
+            </p>
+
+            <!-- Couple Names: Wide-tracked Dusty Pale Violet with overlapping golden "&" -->
+            <div class="relative flex flex-col items-center justify-center my-3 sm:my-4 select-none">
+                <h1 class="font-display uppercase text-4xl sm:text-5xl tracking-[0.26em] text-orchid-dusty font-medium pl-[0.26em] leading-none">
+                    Nadia
+                </h1>
+                <span class="font-script text-6xl sm:text-7xl text-lemon-gold -my-5 sm:-my-6 z-10 drop-shadow-[0_1px_1px_rgba(255,253,249,0.9)]" aria-hidden="true">
+                    &amp;
+                </span>
+                <span class="font-display uppercase text-4xl sm:text-5xl tracking-[0.26em] text-orchid-dusty font-medium pl-[0.26em] leading-none">
+                    Beau
+                </span>
+                <span class="font-script text-3xl sm:text-4xl text-olive-taupe mt-1 tracking-wide">
+                    Wedding
+                </span>
+            </div>
+
+            <!-- Delicate Olive Divider -->
+            <div class="flex items-center justify-center gap-3 w-44 my-4" aria-hidden="true">
+                <span class="h-px flex-1 bg-olive-stem/45"></span>
+                <span class="w-2 h-2 rotate-45 border border-olive-stem/70 bg-lemon-chiffon"></span>
+                <span class="h-px flex-1 bg-olive-stem/45"></span>
+            </div>
+
+            <!-- Date, Ceremony Time & Location Line -->
+            <p id="display-event-meta" class="font-display uppercase text-xs sm:text-sm tracking-[0.22em] text-olive-taupe mb-6">
+                April 15, 2027 &bull; <span id="display-time-text">6:00 PM CDT</span> &bull; <span id="display-venue-text">Fulshear, TX</span>
+            </p>
+
+            <!-- 4 Equal Side-by-Side Countdown Tiles -->
+            <div id="timer-grid" class="grid grid-cols-4 gap-2.5 sm:gap-4 w-full max-w-xl mb-7" aria-live="polite">
+                <div class="rounded-2xl bg-lemon-soft/90 border border-olive-stem/30 py-3.5 sm:py-4 px-2 flex flex-col items-center shadow-xs">
+                    <span id="days" class="timer-digit font-display text-2xl sm:text-4xl text-olive-taupe font-medium">0</span>
+                    <span class="font-display uppercase text-[10px] sm:text-xs tracking-[0.18em] text-olive-stem mt-1">Days</span>
+                </div>
+                <div class="rounded-2xl bg-lemon-soft/90 border border-olive-stem/30 py-3.5 sm:py-4 px-2 flex flex-col items-center shadow-xs">
+                    <span id="hours" class="timer-digit font-display text-2xl sm:text-4xl text-olive-taupe font-medium">00</span>
+                    <span class="font-display uppercase text-[10px] sm:text-xs tracking-[0.18em] text-olive-stem mt-1">Hours</span>
+                </div>
+                <div class="rounded-2xl bg-lemon-soft/90 border border-olive-stem/30 py-3.5 sm:py-4 px-2 flex flex-col items-center shadow-xs">
+                    <span id="minutes" class="timer-digit font-display text-2xl sm:text-4xl text-olive-taupe font-medium">00</span>
+                    <span class="font-display uppercase text-[10px] sm:text-xs tracking-[0.18em] text-olive-stem mt-1">Minutes</span>
+                </div>
+                <div class="rounded-2xl bg-lemon-soft/90 border border-olive-stem/30 py-3.5 sm:py-4 px-2 flex flex-col items-center shadow-xs">
+                    <span id="seconds" class="timer-digit font-display text-2xl sm:text-4xl text-olive-taupe font-medium">00</span>
+                    <span class="font-display uppercase text-[10px] sm:text-xs tracking-[0.18em] text-olive-stem mt-1">Seconds</span>
+                </div>
+            </div>
+
+            <!-- Celebration Banner (Shown once countdown reaches zero) -->
+            <div id="celebration-banner" class="hidden w-full max-w-xl rounded-2xl bg-lemon-chiffon border border-olive-stem/40 px-5 py-4 mb-7">
+                <p class="font-script text-3xl text-olive-taupe">Cheers to Nadia &amp; Beau!</p>
+                <p class="font-serif text-base text-olive-taupe/90 mt-0.5">Today is the big day in Fulshear, TX.</p>
+            </div>
+
+            <!-- Road to I Do Milestone Progress Bar (Percentage-Free) -->
+            <section aria-label="Road to I Do milestones" class="w-full max-w-xl rounded-2xl bg-ivory-card border border-olive-stem/25 px-4 sm:px-6 py-4">
+                <div class="flex items-center justify-between mb-2.5">
+                    <span class="font-script text-2xl sm:text-3xl text-olive-taupe leading-none">Road to I Do</span>
+                    <span class="font-display uppercase text-[10px] sm:text-xs tracking-[0.16em] text-olive-stem">100-Day Journey</span>
+                </div>
+
+                <!-- Progress Track -->
+                <div class="w-full h-2.5 rounded-full bg-lemon-chiffon border border-olive-stem/25 overflow-hidden mb-3.5">
+                    <div id="progress-bar-fill" class="progress-fill h-full rounded-full bg-gradient-to-r from-lemon-sunglow via-peach-soft to-orchid-dusty" style="width: 0%;"></div>
+                </div>
+
+                <!-- Milestone Dots (100 Days, 60 Days, 30 Days, 1 Week, Wedding) -->
+                <div id="milestones-list" class="grid grid-cols-5 gap-1 text-center"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Settings Modal (Ceremony Time & Venue with localStorage) -->
+    <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-olive-taupe/40 backdrop-blur-xs px-4" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+        <div class="w-full max-w-sm rounded-3xl bg-ivory-card border border-olive-stem/50 p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <h2 id="settings-modal-title" class="font-display uppercase text-sm tracking-[0.16em] text-olive-taupe font-semibold">Wedding Details</h2>
+                <button id="close-settings-btn" type="button" class="text-olive-taupe/70 hover:text-olive-taupe p-1 cursor-pointer" aria-label="Close settings">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <form id="settings-form" class="space-y-4">
+                <div>
+                    <label for="input-time" class="block text-xs uppercase tracking-wider text-olive-stem font-semibold mb-1.5">Ceremony Time (CDT)</label>
+                    <input
+                        id="input-time"
+                        type="time"
+                        class="w-full rounded-xl border border-olive-stem/35 bg-white px-3.5 py-2.5 text-sm text-olive-taupe focus:outline-none focus:ring-2 focus:ring-orchid-dusty/50"
+                        required
+                    />
+                </div>
+                <div>
+                    <label for="input-venue" class="block text-xs uppercase tracking-wider text-olive-stem font-semibold mb-1.5">Location / Venue</label>
+                    <input
+                        id="input-venue"
+                        type="text"
+                        placeholder="Fulshear, TX"
+                        class="w-full rounded-xl border border-olive-stem/35 bg-white px-3.5 py-2.5 text-sm text-olive-taupe focus:outline-none focus:ring-2 focus:ring-orchid-dusty/50"
+                        required
+                    />
+                </div>
+                <div class="flex items-center justify-end gap-2 pt-2">
+                    <button id="reset-settings-btn" type="button" class="rounded-full px-4 py-2 text-xs text-olive-taupe/80 hover:bg-lemon-soft transition-colors cursor-pointer">
+                        Reset Default
+                    </button>
+                    <button type="submit" class="rounded-full bg-olive-stem hover:bg-olive-taupe text-ivory-card text-xs font-medium px-5 py-2.5 shadow-sm transition-colors cursor-pointer">
+                        Save Changes
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification (Settings Saved) -->
+    <div id="toast" class="toast toast-hidden fixed bottom-6 left-1/2 z-50 bg-olive-taupe text-ivory-card text-xs sm:text-sm font-medium px-5 py-2.5 rounded-full shadow-lg whitespace-nowrap">
+        Wedding details updated!
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // Default wedding settings for Nadia & Beau (April 15, 2027, 6:00 PM CDT)
+            const STORAGE_KEY = 'nadia_beau_wedding_settings_v3';
+            const WEDDING_DATE_ISO = '2027-04-15';
+            const DEFAULT_SETTINGS = {
+                time: '18:00',           // 6:00 PM CDT (UTC-5 in April, America/Chicago)
+                venue: 'Fulshear, TX'
+            };
+
+            // 100-day milestone span for the Road to I Do progress bar
+            const MILESTONE_SPAN_DAYS = 100;
+
+            let settings = loadSettings();
+            let toastTimer = null;
+
+            function loadSettings() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (!raw) return { ...DEFAULT_SETTINGS };
+                    const parsed = JSON.parse(raw);
+                    return {
+                        time: parsed.time || DEFAULT_SETTINGS.time,
+                        venue: (parsed.venue || DEFAULT_SETTINGS.venue).trim() || DEFAULT_SETTINGS.venue
+                    };
+                } catch (e) {
+                    return { ...DEFAULT_SETTINGS };
+                }
+            }
+
+            function saveSettings(next) {
+                settings = { ...next };
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+                } catch (e) {
+                    // Ignore storage errors in restricted browsing contexts
+                }
+                applySettingsToUI();
+                updateCountdown();
+                renderMilestones();
+            }
+
+            // Format 24h HH:MM into a readable CDT label (e.g., "6:00 PM CDT")
+            function formatTimeLabel(timeStr) {
+                const parts = (timeStr || '18:00').split(':');
+                const hour24 = parseInt(parts[0], 10);
+                const minute = parseInt(parts[1], 10);
+                if (Number.isNaN(hour24) || Number.isNaN(minute)) return '6:00 PM CDT';
+                const period = hour24 >= 12 ? 'PM' : 'AM';
+                const hour12 = hour24 % 12 === 0 ? 12 : hour24 % 12;
+                const minStr = String(minute).padStart(2, '0');
+                return `${hour12}:${minStr} ${period} CDT`;
+            }
+
+            // Build target Date in America/Chicago (April 15 is CDT, UTC-05:00)
+            function getTargetDate() {
+                const [hh, mm] = (settings.time || '18:00').split(':');
+                const safeH = String(hh || '18').padStart(2, '0');
+                const safeM = String(mm || '00').padStart(2, '0');
+                return new Date(`${WEDDING_DATE_ISO}T${safeH}:${safeM}:00-05:00`);
+            }
+
+            function applySettingsToUI() {
+                const timeEl = document.getElementById('display-time-text');
+                const venueEl = document.getElementById('display-venue-text');
+                if (timeEl) timeEl.textContent = formatTimeLabel(settings.time);
+                if (venueEl) venueEl.textContent = settings.venue;
+                document.getElementById('input-time').value = settings.time;
+                document.getElementById('input-venue').value = settings.venue;
+            }
+
+            function showToast(message) {
+                const toast = document.getElementById('toast');
+                toast.textContent = message;
+                toast.classList.remove('toast-hidden');
+                toast.classList.add('toast-visible');
+                if (toastTimer) clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toast.classList.remove('toast-visible');
+                    toast.classList.add('toast-hidden');
+                }, 2600);
+            }
+
+            // Update the live countdown digits and progress bar
+            function updateCountdown() {
+                const now = new Date();
+                const target = getTargetDate();
+                const diffMs = target.getTime() - now.getTime();
+
+                const timerGrid = document.getElementById('timer-grid');
+                const celebrationBanner = document.getElementById('celebration-banner');
+
+                if (diffMs <= 0) {
+                    timerGrid.classList.add('hidden');
+                    celebrationBanner.classList.remove('hidden');
+                    document.getElementById('progress-bar-fill').style.width = '100%';
+                    return;
+                }
+
+                timerGrid.classList.remove('hidden');
+                celebrationBanner.classList.add('hidden');
+
+                const totalSeconds = Math.floor(diffMs / 1000);
+                const days = Math.floor(totalSeconds / 86400);
+                const hours = Math.floor((totalSeconds % 86400) / 3600);
+                const minutes = Math.floor((totalSeconds % 3600) / 60);
+                const seconds = totalSeconds % 60;
+
+                document.getElementById('days').textContent = String(days);
+                document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+
+                // Calculate progress from 100 days out to Wedding Day (no percentage text shown)
+                const spanMs = MILESTONE_SPAN_DAYS * 86400 * 1000;
+                const elapsedMs = spanMs - diffMs;
+                const pct = Math.max(0, Math.min(100, (elapsedMs / spanMs) * 100));
+                document.getElementById('progress-bar-fill').style.width = `${pct.toFixed(1)}%`;
+            }
+
+            // Render the horizontal milestone dots ("100 Days", "60 Days", "30 Days", "1 Week", "Wedding")
+            function renderMilestones() {
+                const container = document.getElementById('milestones-list');
+                const target = getTargetDate();
+                const now = new Date();
+
+                const milestones = [
+                    { label: '100 Days', daysOut: 100 },
+                    { label: '60 Days', daysOut: 60 },
+                    { label: '30 Days', daysOut: 30 },
+                    { label: '1 Week', daysOut: 7 },
+                    { label: 'Wedding', daysOut: 0 }
+                ];
+
+                container.innerHTML = milestones.map(m => {
+                    const mDate = new Date(target.getTime() - m.daysOut * 86400 * 1000);
+                    const isPassed = now.getTime() >= mDate.getTime();
+                    const shortDate = mDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+                    const dotClass = isPassed
+                        ? 'bg-olive-stem border-olive-stem text-ivory-card'
+                        : 'bg-white border-orchid-dusty/60 text-orchid-dusty';
+
+                    return `
+                        <div class="flex flex-col items-center">
+                            <span class="w-5 h-5 rounded-full border-2 flex items-center justify-center text-[9px] font-bold mb-1 ${dotClass}">
+                                ${isPassed ? '✓' : '•'}
+                            </span>
+                            <span class="font-serif font-semibold text-[11px] sm:text-xs text-olive-taupe leading-tight">${m.label}</span>
+                            <span class="text-[9px] sm:text-[10px] text-olive-taupe/70">${shortDate}</span>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // Settings modal handlers
+            const modal = document.getElementById('settings-modal');
+            function openModal() {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+            function closeModal() {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+
+            document.getElementById('open-settings-btn').addEventListener('click', openModal);
+            document.getElementById('close-settings-btn').addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal();
+            });
+
+            document.getElementById('settings-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const nextTime = document.getElementById('input-time').value || DEFAULT_SETTINGS.time;
+                const nextVenue = document.getElementById('input-venue').value.trim() || DEFAULT_SETTINGS.venue;
+                saveSettings({ time: nextTime, venue: nextVenue });
+                closeModal();
+                showToast('Wedding details updated!');
+            });
+
+            document.getElementById('reset-settings-btn').addEventListener('click', () => {
+                saveSettings({ ...DEFAULT_SETTINGS });
+                closeModal();
+                showToast('Reset to default details');
+            });
+
+            // Initialize app on load
+            window.addEventListener('load', () => {
+                applySettingsToUI();
+                updateCountdown();
+                renderMilestones();
+                setInterval(updateCountdown, 1000);
+            });
+        })();
+    </script>
+</body>
+</html>
